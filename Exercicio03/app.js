@@ -2,23 +2,43 @@ const readline = require('readline')
 const calculo = require('./calculo')
 const validacao = require('./validacao')
 
-const gerenciarCalculos = readline.createInterface({
+
+const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 })
-console.log("****TABUADA****")
 
-gerenciarCalculos.question('Digite a tabuada inicial:', function(tabInicial){
-    let tInicial = tabInicial
+console.log("**** TABUADA ****")
 
-    gerenciarCalculos.question('Digite a tabuada final:', function(tabFinal){
-        let tFinal = tabFinal
+// começa perguntas
+rl.question("Tabuada inicial: ", function(tInicial) {
 
-        gerenciarCalculos.question('Digite o contador inicial', function(contInicial){
-            let cInicial = contInicial
+    rl.question("Tabuada final: ", function(tFinal) {
 
-            gerenciarCalculos.question('Digite o contador final:', function(contFinal){
-                let cFinal = contFinal
+        rl.question("Contador inicial: ", function(cInicial) {
+
+            rl.question("Contador final: ", function(cFinal) {
+
+                // transforma em número
+                tInicial = Number(tInicial)
+                tFinal = Number(tFinal)
+                cInicial = Number(cInicial)
+                cFinal = Number(cFinal)
+
+                console.log(validacao);
+
+                if (
+                isNaN(tInicial) ||
+                isNaN(tFinal) ||
+                isNaN(cInicial) ||
+                isNaN(cFinal)
+                ) {
+                console.log("Erro: digite apenas números!");
+                    } else {
+                calculo.calculoTabuada(tInicial, tFinal, cInicial, cFinal);
+                    }
+
+                rl.close()
             })
         })
     })

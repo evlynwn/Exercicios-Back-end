@@ -1,53 +1,85 @@
 const readline = require('readline')
+const calculo = require('./calculo')
+const validacao = require('./validacao')
 
-const entradaDeDados =readline.createInterface({
+const entradaDeDados = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 })
 
-entradaDeDados.question('Digite o nome do aluno:', function(nome){
+entradaDeDados.question('Digite o nome do aluno: ', function(nome) {
     let nomeAluno = nome
 
-    entradaDeDados.question('Digite o nome do professor:', function(professor){
-        let nomeProfessor = professor
+    entradaDeDados.question('Digite o sexo do aluno: ', function(seAluno) {
+        let sexoAluno = seAluno
 
-        entradaDeDados.question('Digite o sexo do professor:', function(seProf){
-            let sexProf = seProf
+        entradaDeDados.question('Digite o nome do professor: ', function(professor) {
+            let nomeProfessor = professor
 
-            entradaDeDados.question('Digite o sexo do aluno:', function(seAluno){
-                let sexAluno = seAluno
+            entradaDeDados.question('Digite o sexo do professor: ', function(seProf) {
+                let sexoProfessor = seProf
 
-                entradaDeDados.question("Digige o nome do curso:", function(curso){
+                entradaDeDados.question("Digite o nome do curso: ", function(curso) {
                     let nomeCurso = curso
 
-                    entradaDeDados.question("Digite o nome da disciplina:", function(disciplina){
+                    entradaDeDados.question("Digite o nome da disciplina: ", function(disciplina) {
                         let nomeDisciplina = disciplina
 
-                        entradaDeDados.question("Digite a nota 1:", function(nota1){
-                            let valor1 = Number (nota1)
+                        entradaDeDados.question("Digite a nota 1: ", function(n1) {
+entradaDeDados.question("Digite a nota 2: ", function(n2) {
+entradaDeDados.question("Digite a nota 3: ", function(n3) {
+entradaDeDados.question("Digite a nota 4: ", function(n4) {
 
-                            entradaDeDados.question("Digite a nota 2:", function(nota2){
-                                let valor2 = Number (nota2)
+    let valor1 = Number(n1)
+    let valor2 = Number(n2)
+    let valor3 = Number(n3)
+    let valor4 = Number(n4)
 
-                                entradaDeDados.question("Digite a nota 3:", function(nota3){
-                                    let valor3 = Number (nota3)
+    let notas = [valor1, valor2, valor3, valor4]
 
-                                    entradaDeDados.question('Digite a nota 4:', function(nota4){
-                                        let valor4 = Number (nota4)
+    let media = calculo.calcularMedia(notas)
+    let resultado
 
-                                        if(nota1 == '' || nota2 == '' || nota3 == '' || nota4 == ''){
-                                            console.log('ERRO: Existem campos obrigatórios que não foram preenchidos')
-                                        }else if(isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(nota4)){
-                                            console.log('ERRO:Somente números são permitidos na entrada das notas')
-                                        }
-                                    })
-                                 })
-                            })
-                        })
-                    })
-                })
-            })
+    if (media >= 50 && media < 70) {
 
+        entradaDeDados.question("Digite a nota do exame: ", function(exame) {
+
+            let notaExame = Number(exame)
+
+            notas.push(notaExame)
+
+            resultado = calculo.verificarStatus(media, notaExame)
+
+            exibirRelatorio()
+        })
+
+    } else {
+        resultado = calculo.verificarStatus(media)
+        exibirRelatorio()
+    }
+
+    function exibirRelatorio() {
+
+        let alunoStr = sexoAluno.toUpperCase() === "F" ? "A aluna" : "O aluno"
+        let professorStr = sexoProfessor.toUpperCase() === "F" ? "Professora" : "Professor"
+
+        console.log("\n===== RELATÓRIO =====")
+        console.log(`${alunoStr} ${nomeAluno} foi ${resultado.status} na disciplina ${nomeDisciplina}.`)
+        console.log(`Curso: ${nomeCurso}`)
+        console.log(`${professorStr}: ${nomeProfessor}`)
+        console.log(`Notas: ${notas.join(", ")}`)
+        console.log(`Média Final: ${resultado.mediaFinal.toFixed(2)}`)
+
+        if (resultado.mediaExame !== undefined) {
+            console.log(`Média Final do Exame: ${resultado.mediaExame.toFixed(2)}`)
+        }
+
+        entradaDeDados.close()
+    }
+
+            })})})})})})
         })
     })
+    })
 })
+    
